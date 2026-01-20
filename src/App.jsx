@@ -2,18 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, Terminal, Coffee } from 'lucide-react';
 
 export default function App() {
-    const [mousePos, setMousePos] = useState({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
     const [typedText, setTypedText] = useState('');
 
     const fullText = "yerassyl@ubc:~$ cat about.txt";
-
-    useEffect(() => {
-        const handleMouseMove = (e) => {
-            setMousePos({ x: e.clientX, y: e.clientY });
-        };
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
 
     useEffect(() => {
         let i = 0;
@@ -30,14 +21,6 @@ export default function App() {
 
     return (
         <div className="min-h-screen bg-black text-white relative overflow-hidden">
-            {/* Cursor follower */}
-            <div
-                className="fixed w-6 h-6 border-2 border-white rounded-full pointer-events-none z-50"
-                style={{
-                    transform: `translate(${mousePos.x - 12}px, ${mousePos.y - 12}px)`,
-                    transition: 'transform 0.1s ease-out'
-                }}
-            />
             <div className="max-w-4xl mx-auto px-6 py-20">
                 {/* Hero */}
                 <section className="min-h-screen flex flex-col justify-center">
